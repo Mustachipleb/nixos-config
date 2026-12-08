@@ -20,7 +20,7 @@ in
 {
   # System brokey
   # fileSystems."/home/mustachio/triangulum" = mkSshfs "mustachio@192.168.1.10:/home/mustachio";
-  fileSystems."/home/mustachio/mayall" = {
+  fileSystems."/mnt/mayall" = {
     device = "/dev/disk/by-uuid/11cd9994-37fa-402e-83b9-8321d51b4acc";
     fsType = "ext4";
   };
