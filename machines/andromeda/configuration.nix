@@ -6,6 +6,7 @@
   config,
   pkgs,
   nixpkgs-unstable,
+  nixpkgs-master,
   ...
 }:
 
@@ -123,25 +124,80 @@
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
-  environment.systemPackages = with nixpkgs-unstable; [
-    hydrapaper # Spanned wallpaper config
-    sshfs # Needed for network mounts with fuse
-    nixfmt # Nix file formatter
-    nil # Language server to use in IDE
+  environment.systemPackages =
+    with nixpkgs-unstable;
+    #  let
+    #    llama = (llama-cpp.override { cudaSupport = true; }).overrideAttrs (old: {
+    #      version = "1.1.1";
+    #      src = fetchFromGitHub {
+    #        owner = "ggml-org";
+    #        repo = "llama.cpp";
+    #        tag = "v1.1.1";
+    #        hash = "sha256-TbaztJwADE4M3BsdAQ/tz44UuzHWDRU6uWZWInzjgLw=";
+    #      };
+    #      npmDepsHash = "sha256-ogXf1Ay3TnCLbkMcXVHdZhxL3PzJdlMT+RyXpcy/Qrw=";
+    #    });
+    #  in
+    [
+      hydrapaper # Spanned wallpaper config
+      sshfs # Needed for network mounts with fuse
+      nixfmt # Nix file formatter
+      nil # Language server to use in IDE
 
-    # Thermals and monitoring
-    lm_sensors
-    lshw
-    nvtopPackages.nvidia
-    liquidctl
-    openrgb-with-all-plugins
+      # Thermals and monitoring
+      lm_sensors
+      lshw
+      nvtopPackages.nvidia
+      liquidctl
+      openrgb-with-all-plugins
 
-    nodejs_24
+      nodejs_24
 
-    # Vulnerability scanning
-    syft
-    grype
-  ];
+      # Vulnerability scanning
+      syft
+      grype
+
+      (nixpkgs-master.llama-cpp.override { cudaSupport = true; })
+      python3Packages.huggingface-hub
+      nixpkgs-master.opencode
+    ];
+
+  # Needs an upgrade of home stateVersion
+  #  services.llama-cpp = {
+  #    enable = true;
+  #    package = (nixpkgs-master.llama-cpp.override { cudaSupport = true; });
+  #    settings = {
+  #      models-dir = "/mnt/mayall/models/qwen4";
+  #      "no-models-autoload" = true;
+  #      host = "127.0.0.1";
+  #      port = 8080;
+  #      #model = "/mnt/mayall/models/qwen4/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf";
+  #
+  #      # Context
+  #      ctx-size = 65536;
+  #      parallel = 1;
+  #      flash-attn = "on";
+  #      cache-type-k = "q8_0";
+  #      cache-type-v = "q8_0";
+  #
+  #      # Placement
+  #      ngl = 99;
+  #      n-cpu-moe = 34;
+  #
+  #      # engram stays on disk
+  #      load-mode = "mmap";
+  #      lazy-mode = "on";
+  #      "ot" = "per_layer_token_embd=CPU";
+  #
+  #      # MTP
+  #      spec-type = "draft-mtp";
+  #      spec-draft-n-max = 2;
+  #
+  #      reasoning-budget = 8192;
+  #      reasoning-budget-message = "I have spent enough time on this. Give the answer now.";
+  #      "no-reasoning-preserve" = true;
+  #    };
+  #  };
 
   # Use native wayland for chromium apps (Electron etc)
   environment.sessionVariables.NIXOS_OZONE_WL = "1";

@@ -226,6 +226,27 @@ in
     };
   };
 
+  # Probably needs a stateVersion update to use
+  #  programs.opencode = {
+  #    enable = true;
+  #    package = nixpkgs-master.opencode;
+  #    settings = {
+  #      autoupdate = false;
+  #      model = "llamacpp/qwen4";
+  #      provider.llamacpp = {
+  #        npm = "@ai-sdk/openai-compatible";
+  #        name = "llama.cpp (local)";
+  #        options.baseURL = "http://127.0.0.1:8080/v1";
+  #        models.qwen4 = {
+  #          name = "Qwen4 35B-A3B";
+  #          tool_call = true;
+  #          reasoning = true;
+  #          limit = { context = 65536; output = 8192; };
+  #        };
+  #      };
+  #    };
+  #  };
+
   # This value determines the home Manager release that your
   # configuration is compatible with. This helps avoid breakage
   # when a new home Manager release introduces backwards
