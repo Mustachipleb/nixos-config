@@ -15,6 +15,7 @@ in
   programs.firefox = {
     enable = true;
     package = pkgs.librewolf;
+    configPath = ".mozilla/firefox";
     policies = {
       AppAutoUpdate = false;
       BackgroundAppUpdate = false;
