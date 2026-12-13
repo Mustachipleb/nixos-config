@@ -15,7 +15,7 @@ in
   programs.firefox = {
     enable = true;
     package = pkgs.librewolf;
-    configPath = ".mozilla/firefox";
+    configPath = ".librewolf";
     policies = {
       AppAutoUpdate = false;
       BackgroundAppUpdate = false;
@@ -212,6 +212,7 @@ in
       default = {
         id = 0;
         name = "default";
+        path = "x1shak01.default";
         isDefault = true;
         settings = {
           "browser.startup.homepage" = "https://kagi.com/";
