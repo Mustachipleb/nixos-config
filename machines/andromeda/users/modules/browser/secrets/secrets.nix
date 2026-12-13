@@ -18,10 +18,6 @@ in
     mustachio
     system
   ];
-  "bookmarks.age".publicKeys = [
-    mustachio
-    system
-  ];
   "enhancer-for-youtube.config.age".publicKeys = [
     mustachio
     system

@@ -45,7 +45,6 @@ in
       PasswordManagerEnabled = false;
       DisableFirefoxScreenshots = true;
       DontCheckDefaultBrowser = true;
-      NoDefaultBookmarks = true;
       DisplayBookmarksToolbar = "always";
       SearchBar = "unified";
       Preferences = {
@@ -214,6 +213,10 @@ in
         name = "default";
         path = "x1shak01.default";
         isDefault = true;
+        bookmarks = {
+          force = true;
+          settings = import ./bookmarks.nix;
+        };
         settings = {
           "browser.startup.homepage" = "https://kagi.com/";
           "browser.search.defaultenginename" = "Kagi";
@@ -257,10 +260,6 @@ in
     "dearrow.config.json" = {
       file = ./secrets/dearrow.config.age;
       path = "${extension-config-path}/dearrow.config.json";
-    };
-    "bookmarks.json" = {
-      file = ./secrets/bookmarks.age;
-      path = "${extension-config-path}/bookmarks.json";
     };
     "sponsorblock.config.json" = {
       file = ./secrets/sponsorblock.config.age;
