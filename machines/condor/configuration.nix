@@ -70,6 +70,7 @@
         "unix:///var/run/docker.sock"
         "tcp://0.0.0.0:2375"
       ];
+      data-root = "/mnt/data/.docker";
     };
   };
   hardware.nvidia-container-toolkit.enable = true;
@@ -93,21 +94,47 @@
       #!/bin/sh
       set -euo pipefail
 
-      COMPOSE_DIR="/home/mustachio/docker"
-      BACKUP_SRC="/home/mustachio/docker/"
+      COMPOSE_DIR="/mnt/data/dragonlegion"
+      BACKUP_SRC="/mnt/data/dragonlegion/"
       BACKUP_DST="/mnt/backups/docker/"
       EXCLUDES="/home/mustachio/excluded-docker.txt"
-      BACKUP_DB_DIR="/home/mustachio/docker/databases/backups"
+      BACKUP_DB_DIR="/mnt/data/dragonlegion/databases/backups"
 
       cd "$COMPOSE_DIR"
 
       echo "Backup started at $(date)"
-
       timestamp=$(date +"%Y%m%d_%H%M%S")
-      echo "Backing up immich-postgres"
-      docker exec immich-postgres pg_dumpall -U postgres | gzip > /home/mustachio/docker/databases/backups/immich_postgres_''${timestamp}.tar.gz
-      echo "Backing up postgres"
-      docker exec postgres pg_dumpall -U postgres | gzip > /home/mustachio/docker/databases/backups/postgres_''${timestamp}.tar.gz
+
+      for c in ''$(docker ps --format '{{.Names}}'); do
+          # skip anything that isn't a postgres server
+          docker exec "''$c" sh -c 'command -v pg_dumpall' >/dev/null 2>&1 || continue
+
+          exec_cmd=(docker exec)
+          if docker exec "''$c" id postgres >/dev/null 2>&1; then
+              exec_cmd=(docker exec -u postgres)
+          fi
+
+          pguser=''$("''${exec_cmd[@]}" "''$c" sh -c 'printf %s "''${POSTGRES_USER:-postgres}"')
+          name=''${c//-/_}
+          out="''$BACKUP_DB_DIR/''${name}_''${timestamp}.sql.gz"
+          tmp="''$out.part"
+
+          echo "dumping $c (user $pguser)"
+          if ! "''${exec_cmd[@]}" "''$c" pg_dumpall -U "$pguser" | gzip > "$tmp"; then
+              echo "FAILED: $c" >&2
+              rm -f "''$tmp"
+              continue
+          fi
+
+          if ! zcat "''$tmp" | tail -n 20 | grep -q 'PostgreSQL database cluster dump complete'; then
+              echo "FAILED: ''$c (truncated dump)" >&2
+              rm -f "''$tmp"
+              continue
+          fi
+
+          mv "''$tmp" "''$out"
+      done
+
       echo "Backing up mysql"
       MYSQL_ROOT_PASSWORD="$(docker exec mysql printenv MYSQL_ROOT_PASSWORD)"
       docker exec --user root mysql env MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysqldump \
