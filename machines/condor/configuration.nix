@@ -43,6 +43,15 @@
     '';
   };
 
+  fileSystems."/mnt/data" = {
+    device = "/dev/disk/by-uuid/4ab9a250-1ae1-47a9-8e67-634df327e681";
+    fsType = "ext4";
+    options = [
+      "defaults"
+      "noatime"
+    ];
+  };
+
   networking.hostName = "condor"; # Define your hostname.
 
   # Configure network connections interactively with nmcli or nmtui.
