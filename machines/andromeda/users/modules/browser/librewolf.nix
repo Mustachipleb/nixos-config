@@ -218,6 +218,26 @@ in
           "browser.startup.homepage" = "https://kagi.com/";
           "browser.search.defaultenginename" = "Kagi";
           "browser.search.order.1" = "Kagi";
+
+          # Backup
+          "browser.backup.location" = "/home/mustachio/.librewolf/Restore LibreWolf";
+          "browser.backup.scheduled.enabled" = true;
+
+          "devtools.everOpened" = true;
+          "font.name.monospace.x-western" = "Fira Code";
+          "font.size.monospace.x-western" = 16;
+
+          # Toolbar and tab layout (vertical tabs)
+          "sidebar.verticalTabs" = true;
+          "sidebar.main.tools" = "history,{446900e4-71c2-419f-a6a7-df9c091e268b}";
+          "browser.uiCustomization.state" =
+            ''{"placements":{"widget-overflow-fixed-list":[],"unified-extensions-area":["dearrow_ajay_app-browser-action","sponsorblocker_ajay_app-browser-action","search_kagi_com-browser-action","myallychou_gmail_com-browser-action","enhancerforyoutube_maximerf_addons_mozilla_org-browser-action","_58204f8b-01c2-4bbc-98f8-9a90458fd9ef_-browser-action","firefoxcolor_mozilla_com-browser-action"],"nav-bar":["sidebar-button","back-button","forward-button","stop-reload-button","customizableui-special-spring1","vertical-spacer","urlbar-container","customizableui-special-spring2","downloads-button","fxa-toolbar-menu-button","unified-extensions-button","ublock0_raymondhill_net-browser-action","_446900e4-71c2-419f-a6a7-df9c091e268b_-browser-action","addon_darkreader_org-browser-action","addon_simplelogin-browser-action","alltabs-button","reset-pbm-toolbar-button","fire-button"],"toolbar-menubar":["menubar-items"],"TabsToolbar":[],"vertical-tabs":["tabbrowser-tabs"],"PersonalToolbar":["personal-bookmarks"]},"seen":["developer-button","screenshot-button","ublock0_raymondhill_net-browser-action","_446900e4-71c2-419f-a6a7-df9c091e268b_-browser-action","search_kagi_com-browser-action","addon_darkreader_org-browser-action","myallychou_gmail_com-browser-action","dearrow_ajay_app-browser-action","sponsorblocker_ajay_app-browser-action","enhancerforyoutube_maximerf_addons_mozilla_org-browser-action","_58204f8b-01c2-4bbc-98f8-9a90458fd9ef_-browser-action","addon_simplelogin-browser-action","reset-pbm-toolbar-button","firefoxcolor_mozilla_com-browser-action"],"dirtyAreaCache":["nav-bar","vertical-tabs","toolbar-menubar","TabsToolbar","PersonalToolbar","unified-extensions-area"],"currentVersion":28,"newElementCount":2}'';
+          "browser.uiCustomization.horizontalTabstrip" =
+            ''["tabbrowser-tabs","new-tab-button","spring","alltabs-button"]'';
+          "browser.uiCustomization.horizontalTabsBackup" =
+            ''{"placements":{"widget-overflow-fixed-list":[],"unified-extensions-area":["dearrow_ajay_app-browser-action","sponsorblocker_ajay_app-browser-action","search_kagi_com-browser-action","myallychou_gmail_com-browser-action","enhancerforyoutube_maximerf_addons_mozilla_org-browser-action","_58204f8b-01c2-4bbc-98f8-9a90458fd9ef_-browser-action"],"nav-bar":["sidebar-button","back-button","forward-button","stop-reload-button","customizableui-special-spring1","vertical-spacer","urlbar-container","customizableui-special-spring2","downloads-button","fxa-toolbar-menu-button","unified-extensions-button","ublock0_raymondhill_net-browser-action","_446900e4-71c2-419f-a6a7-df9c091e268b_-browser-action","addon_darkreader_org-browser-action","addon_simplelogin-browser-action"],"toolbar-menubar":["menubar-items"],"TabsToolbar":["tabbrowser-tabs","new-tab-button","alltabs-button"],"vertical-tabs":[],"PersonalToolbar":["personal-bookmarks"]},"seen":["developer-button","screenshot-button","ublock0_raymondhill_net-browser-action","_446900e4-71c2-419f-a6a7-df9c091e268b_-browser-action","search_kagi_com-browser-action","addon_darkreader_org-browser-action","myallychou_gmail_com-browser-action","dearrow_ajay_app-browser-action","sponsorblocker_ajay_app-browser-action","enhancerforyoutube_maximerf_addons_mozilla_org-browser-action","_58204f8b-01c2-4bbc-98f8-9a90458fd9ef_-browser-action","addon_simplelogin-browser-action"],"dirtyAreaCache":["nav-bar","vertical-tabs","toolbar-menubar","TabsToolbar","PersonalToolbar","unified-extensions-area"],"currentVersion":23,"newElementCount":2}'';
+          "browser.uiCustomization.navBarWhenVerticalTabs" =
+            ''["sidebar-button","back-button","forward-button","stop-reload-button","customizableui-special-spring1","vertical-spacer","urlbar-container","customizableui-special-spring2","downloads-button","fxa-toolbar-menu-button","unified-extensions-button","ublock0_raymondhill_net-browser-action","_446900e4-71c2-419f-a6a7-df9c091e268b_-browser-action","addon_darkreader_org-browser-action","addon_simplelogin-browser-action","alltabs-button"]'';
         };
       };
     };
