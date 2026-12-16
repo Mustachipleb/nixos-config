@@ -75,6 +75,11 @@
   };
   hardware.nvidia-container-toolkit.enable = true;
 
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+
   age.secrets = {
     ".mysql.cnf" = {
       file = ./secrets/mysql.age;
