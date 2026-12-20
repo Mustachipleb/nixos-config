@@ -17,6 +17,7 @@
     ./modules/graphics.nix
     ./modules/gnome.nix
     ./modules/mounts.nix
+    ./modules/steam-frame.nix
   ];
 
   nix.settings.experimental-features = [
@@ -29,6 +30,7 @@
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   networking.hostName = "andromeda"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -104,6 +106,7 @@
     enable = true;
     protontricks.enable = true;
     gamescopeSession.enable = true;
+    remotePlay.openFirewall = true;
   };
 
   programs.gamemode.enable = true;
