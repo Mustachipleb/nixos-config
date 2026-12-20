@@ -5,21 +5,42 @@
     toolbar = true;
     bookmarks = [
       {
-        name = "https://www.youtube.com/";
+        name = "";
         url = "https://www.youtube.com/";
       }
       {
-        name = "https://watch.dragonlegion.be/";
+        name = "";
         url = "https://watch.dragonlegion.be/";
         keyword = "jellyfin";
       }
       {
-        name = "AWS";
-        url = "https://aws.amazon.com/console/";
+        name = "Dragon Legion";
+        bookmarks = [
+          {
+            name = "Seerr";
+            url = "https://request.dragonlegion.be";
+          }
+          {
+            name = "Home Assistant";
+            url = "https://homeassistant.dragonlegion.be";
+          }
+          {
+            name = "Dockhand";
+            url = "https://dockhand.dragonlegion.be";
+          }
+          {
+            name = "Authentik";
+            url = "https://auth2.dragonlegion.be";
+          }
+          {
+            name = "Actual";
+            url = "https://budget.dragonlegion.be";
+          }
+        ];
       }
       {
-        name = "Home Assistant";
-        url = "https://homeassistant.dragonlegion.be";
+        name = "AWS";
+        url = "https://aws.amazon.com/console/";
       }
       {
         name = "Kagi Assistant";
