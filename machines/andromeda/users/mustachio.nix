@@ -82,7 +82,7 @@ let
     prusa-slicer
     signal-desktop
     obsidian
-    nixpkgs-master.protonmail-desktop
+    (nixpkgs-master.protonmail-desktop.override { electron = electron-bin; }) # Use the prebuilt electron bin because building electron from source is a horrible experience.
     synology-drive-client
     pinta
 

@@ -168,6 +168,7 @@
       (nixpkgs-master.llama-cpp.override { cudaSupport = true; })
       python3Packages.huggingface-hub
       nixpkgs-master.opencode
+      nixpkgs-master.opencode-desktop
     ];
 
   # Needs an upgrade of home stateVersion
