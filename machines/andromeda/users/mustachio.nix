@@ -2,6 +2,7 @@
   config,
   pkgs,
   nixpkgs-unstable,
+  nixpkgs-master,
   system,
   spicetify-nix,
   ...
@@ -72,7 +73,7 @@ let
     pciutils # lspci
     usbutils # lsusb
 
-    gitkraken
+    nixpkgs-master.gitkraken
     github-copilot-cli
 
     zsh-powerlevel10k
@@ -81,11 +82,12 @@ let
     prusa-slicer
     signal-desktop
     obsidian
-    protonmail-desktop
+    nixpkgs-master.protonmail-desktop
     synology-drive-client
     pinta
 
     prismlauncher
+    bs-manager
 
     httptoolkit
     libreoffice

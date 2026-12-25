@@ -125,6 +125,11 @@
     enable = true;
   };
 
+  # Support Ninjaforce HID device management
+  services.udev.extraRules = ''
+    KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="093a", MODE="0660", GROUP="users", TAG+="uaccess"
+  '';
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages =
