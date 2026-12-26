@@ -104,6 +104,10 @@
           specialArgs = baseSpecialArgs // specialArgs;
           modules = [ revisionModule ] ++ modules;
         };
+
+      sandboxOpencode = mkHost {
+        modules = [ ./sandboxes/opencode/configuration.nix ];
+      };
     in
     {
       nixosModules = import ./modules/nixos;
@@ -152,11 +156,15 @@
 
       nixosConfigurations = {
         andromeda = mkHost {
+          specialArgs = {
+            sandboxOpencodeVm = sandboxOpencode.config.system.build.vm;
+          };
           modules = [
             stylix.nixosModules.stylix
             self.nixosModules.stylix
             agenix.nixosModules.default
             ./machines/andromeda/configuration.nix
+            ./sandboxes/opencode/host.nix
             {
               environment.systemPackages = [ agenix.packages.${system}.default ];
             }
@@ -225,6 +233,8 @@
             })
           ];
         };
+
+        opencode-sandbox = sandboxOpencode;
       };
 
       checks.${system} = {
