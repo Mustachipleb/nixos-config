@@ -10,7 +10,6 @@ let
   sandboxUser = "sandbox";
   sandboxGroup = "sandbox";
   sandboxHome = "/var/lib/sandbox";
-  inboxDir = "${sandboxHome}/inbox";
   stateDir = "${sandboxHome}/state";
   tmpDir = "${sandboxHome}/tmp";
 
@@ -43,28 +42,11 @@ in
     extraGroups = [ "kvm" ];
   };
 
-  # The human side needs access to the git inbox only.
-  users.users.mustachio.extraGroups = [ sandboxGroup ];
-
   systemd.tmpfiles.rules = [
     "d ${sandboxHome} 0750 ${sandboxUser} ${sandboxGroup} -"
-    "d ${inboxDir} 2770 mustachio ${sandboxGroup} -"
     "d ${stateDir} 0750 ${sandboxUser} ${sandboxGroup} -"
     "d ${tmpDir} 0750 ${sandboxUser} ${sandboxGroup} -"
   ];
-
-  # Ensure files and directories created in the inbox by either side inherit
-  # group-write access (the bare repo is shared between mustachio and sandbox).
-  systemd.services.sandbox-inbox-acl = {
-    description = "Set shared ACL on the OpenCode sandbox git inbox";
-    wantedBy = [ "multi-user.target" ];
-    after = [ "systemd-tmpfiles-setup.service" ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      ExecStart = "${pkgs.acl}/bin/setfacl -m g:${sandboxGroup}:rwx -m d:g:${sandboxGroup}:rwx ${inboxDir}";
-    };
-  };
 
   # Egress policy for the dedicated QEMU uid:
   #   - public internet is allowed;
@@ -85,19 +67,37 @@ in
 
   systemd.services.sandbox-opencode-vm = {
     description = "OpenCode sandbox VM";
-    wants = [
-      "sandbox-egress.service"
-      "sandbox-inbox-acl.service"
-    ];
-    after = [
-      "sandbox-egress.service"
-      "sandbox-inbox-acl.service"
-    ];
+    wants = [ "sandbox-egress.service" ];
+    after = [ "sandbox-egress.service" ];
     serviceConfig = {
       User = sandboxUser;
       Group = sandboxGroup;
       SupplementaryGroups = [ "kvm" ];
       WorkingDirectory = stateDir;
+
+      # Defense in depth if QEMU/KVM itself is escaped: the VM process keeps
+      # only the sandbox uid, no capabilities, a read-only system, and access
+      # to just the VM disk and temp dir.
+      NoNewPrivileges = true;
+      CapabilityBoundingSet = [ "" ];
+      AmbientCapabilities = [ ];
+      ProtectSystem = "strict";
+      ProtectHome = true;
+      PrivateTmp = true;
+      ProtectKernelTunables = true;
+      ProtectKernelModules = true;
+      ProtectKernelLogs = true;
+      ProtectControlGroups = true;
+      ProtectClock = true;
+      ProtectHostname = true;
+      ProtectProc = "invisible";
+      RestrictSUIDSGID = true;
+      LockPersonality = true;
+      ReadWritePaths = [
+        stateDir
+        tmpDir
+      ];
+
       Environment = [
         "HOME=${sandboxHome}"
         "NIX_DISK_IMAGE=${stateDir}/opencode-sandbox.qcow2"

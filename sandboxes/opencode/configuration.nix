@@ -9,6 +9,11 @@
 {
   nixpkgs.config.allowUnfree = true;
 
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+
   system.stateVersion = "26.05";
 
   networking = {
@@ -61,9 +66,19 @@
     isNormalUser = true;
     description = "Sandboxed OpenCode agent";
     extraGroups = [ ];
+    linger = true;
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOw3bIQ+Ss8sjcYU5QyADiVs+ymCcRw0/4mi/Yk3LGxI [EMAIL]"
     ];
+  };
+
+  # Rootless Docker: the daemon and all containers run as the unprivileged
+  # agent user inside the VM. No rootful dockerd and no docker group.
+  # Containers inherit the VM's network path, so the host-side egress filter
+  # for QEMU still applies to them.
+  virtualisation.docker.rootless = {
+    enable = true;
+    setSocketVariable = true;
   };
 
   security.sudo.enable = false;
@@ -105,6 +120,7 @@
     nixpkgs-master.opencode
     chromium
     nodejs_24
+    docker-compose
     tmux
     ripgrep
     fd
@@ -155,13 +171,5 @@
         guest.port = 5173;
       }
     ];
-
-    # The only host filesystem exposed to the VM: a bare git repo used as
-    # the review inbox.
-    sharedDirectories.inbox = {
-      source = "/var/lib/sandbox/inbox";
-      target = "/mnt/inbox";
-      securityModel = "none";
-    };
   };
 }

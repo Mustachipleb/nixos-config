@@ -31,5 +31,14 @@
     { "action": "read", "resource": "*.env", "effect": "deny" },
     { "action": "read", "resource": "*.env.*", "effect": "deny" },
     { "action": "read", "resource": "*.env.example", "effect": "allow" }
-  ]
+  ],
+  "mcp": {
+    "servers": {
+      "kagi": {
+        "type": "remote",
+        "url": "https://mcp.kagi.com/mcp",
+        "oauth": { "client_id": "393794653092071821" }
+      }
+    }
+  }
 }
