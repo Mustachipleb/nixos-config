@@ -147,6 +147,8 @@ in
 
   programs.mangohud.enable = true;
 
+  services.opensnitch-ui.enable = true;
+
   drlg = {
     shell = {
       enable = true;

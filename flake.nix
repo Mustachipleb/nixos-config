@@ -162,6 +162,7 @@
           modules = [
             stylix.nixosModules.stylix
             self.nixosModules.stylix
+            self.nixosModules.hardening
             agenix.nixosModules.default
             ./machines/andromeda/configuration.nix
             ./sandboxes/opencode/host.nix
@@ -187,6 +188,7 @@
           modules = [
             ./machines/circinus/configuration.nix
             self.nixosModules.powerManagement
+            self.nixosModules.hardening
             home-manager.nixosModules.home-manager
             (mkHomeManagerModule {
               users.mustachio = import ./machines/circinus/users/mustachio.nix;
@@ -218,6 +220,7 @@
           modules = [
             ./machines/condor/configuration.nix
             self.nixosModules.powerManagement
+            self.nixosModules.hardening
             self.nixosModules.sshfs
             self.nixosModules.nfs
             agenix.nixosModules.default

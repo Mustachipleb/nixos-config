@@ -99,6 +99,11 @@
     autoEnable = true;
   };
 
+  drlg.hardening = {
+    enable = true;
+    fwupdAutoUpdate = true;
+  };
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -129,6 +134,8 @@
   services.udev.extraRules = ''
     KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="093a", MODE="0660", GROUP="users", TAG+="uaccess"
   '';
+
+  services.opensnitch.enable = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget

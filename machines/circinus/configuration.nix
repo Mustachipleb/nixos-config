@@ -44,7 +44,6 @@
       443
       8280
       8281
-      2375
       25565
     ];
   };
@@ -92,7 +91,7 @@
     enable = true;
     settings.PasswordAuthentication = false;
     settings.KbdInteractiveAuthentication = false;
-    settings.PermitRootLogin = "yes";
+    settings.PermitRootLogin = "prohibit-password";
   };
   programs.ssh.startAgent = true;
 
@@ -150,6 +149,11 @@
     disablePowertopAutoTune = false;
     disableTlp = true;
     restrictCpuCStates = true;
+  };
+
+  drlg.hardening = {
+    enable = true;
+    fwupdAutoUpdate = true;
   };
 
   security.pki.caCertificateBlacklist = [

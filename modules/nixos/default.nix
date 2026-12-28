@@ -3,4 +3,5 @@
   powerManagement = import ./powermgmt.nix;
   sshfs = import ./sshfs.nix;
   nfs = import ./nfs.nix;
+  hardening = import ./hardening.nix;
 }

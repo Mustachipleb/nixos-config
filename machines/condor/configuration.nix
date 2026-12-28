@@ -68,7 +68,6 @@
       features.cdi = true;
       hosts = [
         "unix:///var/run/docker.sock"
-        "tcp://0.0.0.0:2375"
       ];
       data-root = "/mnt/data/.docker";
     };
@@ -276,6 +275,11 @@
         path = "/volume1/media";
       };
     };
+  };
+
+  drlg.hardening = {
+    enable = true;
+    fwupdAutoUpdate = true;
   };
 
   # Open ports in the firewall.
