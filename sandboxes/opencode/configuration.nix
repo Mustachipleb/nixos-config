@@ -134,42 +134,76 @@
     psmisc
   ];
 
-  virtualisation.vmVariant.virtualisation = {
-    memorySize = 8192;
-    cores = 4;
-    diskSize = 40960;
-    graphics = false;
+  # The writable store upper (/nix/.rw-store) is tmpfs, so Nix's database,
+  # profiles, and GC roots must be ephemeral too. Otherwise they persist on
+  # the root disk and refer to store paths that disappeared on reboot.
+  systemd.tmpfiles.rules = [
+    "d /nix/var/nix/gcroots 0755 root root - -"
+    "d /nix/var/nix/gcroots/auto 0755 root root - -"
+    "d /nix/var/nix/gcroots/per-user 0755 root root - -"
+    "d /nix/var/nix/profiles 0755 root root - -"
+    "d /nix/var/nix/profiles/per-user 0755 root root - -"
+  ];
 
-    # All host forwards bind to host loopback only.
-    forwardPorts = [
-      {
-        from = "host";
-        host.address = "127.0.0.1";
-        host.port = 2222;
-        guest.address = "10.0.2.15";
-        guest.port = 22;
-      }
-      {
-        from = "host";
-        host.address = "127.0.0.1";
-        host.port = 3000;
-        guest.address = "10.0.2.15";
-        guest.port = 3000;
-      }
-      {
-        from = "host";
-        host.address = "127.0.0.1";
-        host.port = 4173;
-        guest.address = "10.0.2.15";
-        guest.port = 4173;
-      }
-      {
-        from = "host";
-        host.address = "127.0.0.1";
-        host.port = 5173;
-        guest.address = "10.0.2.15";
-        guest.port = 5173;
-      }
-    ];
+  virtualisation.vmVariant = {
+    virtualisation = {
+      fileSystems = {
+        "/nix/var/nix/db" = {
+          device = "tmpfs";
+          fsType = "tmpfs";
+          options = [ "mode=0755" ];
+          neededForBoot = true;
+        };
+        "/nix/var/nix/gcroots" = {
+          device = "tmpfs";
+          fsType = "tmpfs";
+          options = [ "mode=0755" ];
+          neededForBoot = true;
+        };
+        "/nix/var/nix/profiles" = {
+          device = "tmpfs";
+          fsType = "tmpfs";
+          options = [ "mode=0755" ];
+          neededForBoot = true;
+        };
+      };
+
+      memorySize = 8192;
+      cores = 4;
+      diskSize = 40960;
+      graphics = false;
+
+      # All host forwards bind to host loopback only.
+      forwardPorts = [
+        {
+          from = "host";
+          host.address = "127.0.0.1";
+          host.port = 2222;
+          guest.address = "10.0.2.15";
+          guest.port = 22;
+        }
+        {
+          from = "host";
+          host.address = "127.0.0.1";
+          host.port = 3000;
+          guest.address = "10.0.2.15";
+          guest.port = 3000;
+        }
+        {
+          from = "host";
+          host.address = "127.0.0.1";
+          host.port = 4173;
+          guest.address = "10.0.2.15";
+          guest.port = 4173;
+        }
+        {
+          from = "host";
+          host.address = "127.0.0.1";
+          host.port = 5173;
+          guest.address = "10.0.2.15";
+          guest.port = 5173;
+        }
+      ];
+    };
   };
 }
