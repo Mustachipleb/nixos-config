@@ -149,7 +149,10 @@
         --triggers \
         --events \
         --set-gtid-purged=OFF \
-        | gzip > /home/mustachio/docker/databases/backups/mysql_backup_''${timestamp}.sql.gz
+        | gzip > "$BACKUP_DB_DIR/mysql_backup_''${timestamp}.sql.gz"
+
+      echo "Pruning old database backups..."
+      find "$BACKUP_DB_DIR" -maxdepth 1 -type f -name "*.sql.gz" -mtime +7 -delete
 
       echo "Stopping Docker Compose stack..."
       docker compose -f docker-compose-t2.yml down
@@ -158,9 +161,6 @@
       trap 'echo "Starting Docker Compose stack..."; docker compose -f docker-compose-t2.yml up -d' EXIT
 
       rsync -avK --copy-unsafe-links --ignore-missing-args --delete --exclude-from="$EXCLUDES" "$BACKUP_SRC" "$BACKUP_DST"
-
-      echo "Pruning old database backups..."
-      find "$BACKUP_DB_DIR" -maxdepth 1 -type f \( -name "postgres_*.gz" -o -name "mysql_backup_*.gz" -o -name "immich_postgres_*.gz" \) -mtime +7 -delete
 
       echo "Backup completed successfully. ($(date))"
       date -Is > "''${BACKUP_DST}.backup"
