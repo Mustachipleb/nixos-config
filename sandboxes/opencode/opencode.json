@@ -1,0 +1,44 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": false,
+  "model": "llamacpp/qwen4",
+  "tool_output": {
+    "max_lines": 1000,
+    "max_bytes": 24576
+  },
+  "provider": {
+    "llamacpp": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "llama.cpp (host)",
+      "options": { "baseURL": "http://10.0.2.2:8080/v1" },
+      "models": {
+        "qwen4": {
+          "name": "Qwen4 35B-A3B",
+          "tool_call": true,
+          "reasoning": true,
+          "limit": { "context": 252144, "input": 230000, "output": 16384 }
+        }
+      }
+    }
+  },
+  "compaction": {
+    "auto": true,
+    "background": false,
+    "keep": { "tokens": 23000 },
+    "buffer": "10%"
+  },
+  "permissions": [
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" }
+  ],
+  "mcp": {
+    "servers": {
+      "kagi": {
+        "type": "remote",
+        "url": "https://mcp.kagi.com/mcp",
+        "oauth": { "client_id": "393794653092071821" }
+      }
+    }
+  }
+}
