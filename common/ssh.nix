@@ -6,7 +6,7 @@
     # require public key authentication for better security
     settings.PasswordAuthentication = false;
     settings.KbdInteractiveAuthentication = false;
-    #settings.PermitRootLogin = "yes";
+    settings.PermitRootLogin = "prohibit-password";
   };
 
   programs.ssh.startAgent = true;

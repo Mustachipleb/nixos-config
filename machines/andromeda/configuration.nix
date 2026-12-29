@@ -204,7 +204,12 @@
   # };
 
   # Enable the OpenSSH daemon.
-  services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    settings.PasswordAuthentication = false;
+    settings.KbdInteractiveAuthentication = false;
+    settings.PermitRootLogin = "prohibit-password";
+  };
 
   # Local LLM server (Qwen4 35B MoE, vision via mmproj). Flags mirror
   # /mnt/mayall/models/qwen4/start.sh on the data disk; once this service
