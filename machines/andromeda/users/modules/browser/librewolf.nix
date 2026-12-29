@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 let
   lock-false = {
@@ -9,7 +9,7 @@ let
     Value = true;
     Status = "locked";
   };
-  extension-config-path = "/home/mustachio/.librewolf/extension-configs";
+  extension-config-path = "${config.home.homeDirectory}/.librewolf/extension-configs";
 in
 {
   programs.firefox = {
@@ -223,7 +223,7 @@ in
           "browser.search.order.1" = "Kagi";
 
           # Backup
-          "browser.backup.location" = "/home/mustachio/.librewolf/Restore LibreWolf";
+          "browser.backup.location" = "${config.home.homeDirectory}/.librewolf/Restore LibreWolf";
           "browser.backup.scheduled.enabled" = true;
 
           "devtools.everOpened" = true;

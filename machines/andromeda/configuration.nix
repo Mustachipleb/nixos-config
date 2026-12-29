@@ -120,7 +120,7 @@
     enable = true;
     clean.enable = true;
     clean.extraArgs = "--keep-since 7d --keep 5";
-    flake = "/home/mustachio/nixos-config"; # sets NH_OS_FLAKE variable for you
+    flake = "${config.users.users.mustachio.home}/nixos-config"; # sets NH_OS_FLAKE variable for you
   };
 
   # Enables running generic binaries through NixOS.

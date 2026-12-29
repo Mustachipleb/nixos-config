@@ -119,7 +119,7 @@
       };
 
       home = {
-        path = "/home/mustachio";
+        path = config.users.users.mustachio.home;
         browseable = "yes";
         "read only" = "no";
         "guest ok" = "no";
@@ -134,7 +134,7 @@
   systemd.services.compose = {
     enable = false; # TODO: Rework needed
     script = ''
-      docker compose -f /home/mustachio/docker/compose.yml up --remove-orphans
+      docker compose -f ${config.users.users.mustachio.home}/docker/compose.yml up --remove-orphans
     '';
     wantedBy = [ "multi-user.target" ];
     # If you use podman

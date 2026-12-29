@@ -90,7 +90,7 @@
   age.secrets = {
     ".mysql.cnf" = {
       file = ./secrets/mysql.age;
-      path = "/home/mustachio/.mysql.cnf";
+      path = "${config.users.users.mustachio.home}/.mysql.cnf";
     };
   };
 
@@ -260,7 +260,7 @@
 
   drlg.sshfs = {
     enable = true;
-    identityFile = "/home/mustachio/.ssh/id_ed25519";
+    identityFile = "${config.users.users.mustachio.home}/.ssh/id_ed25519";
     mounts = {
       "/mnt/backups" = {
         host = "192.168.1.112";

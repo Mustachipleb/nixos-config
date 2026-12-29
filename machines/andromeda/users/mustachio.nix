@@ -152,7 +152,7 @@ in
   drlg = {
     shell = {
       enable = true;
-      sessionPath = [ "/home/mustachio/.npm-global/bin" ];
+      sessionPath = [ "${config.home.homeDirectory}/.npm-global/bin" ];
       rebuildCommand = "nix run /home/mustachio/nixos-config#deploy-andromeda";
     };
 
