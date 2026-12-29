@@ -18,6 +18,14 @@
     "flakes"
   ];
 
+  # Keep the store small on the always-on servers (andromeda is the dev
+  # machine and keeps manual gc control).
+  nix.gc = {
+    automatic = true;
+    dates = "daily";
+    options = "--delete-older-than 7d";
+  };
+
   nixpkgs.config.allowUnfree = true;
 
   boot.loader.grub.enable = true;
