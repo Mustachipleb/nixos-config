@@ -178,43 +178,6 @@
       nixpkgs-master.opencode-desktop
     ];
 
-  # Needs an upgrade of home stateVersion
-  #  services.llama-cpp = {
-  #    enable = true;
-  #    package = (nixpkgs-master.llama-cpp.override { cudaSupport = true; });
-  #    settings = {
-  #      models-dir = "/mnt/mayall/models/qwen4";
-  #      "no-models-autoload" = true;
-  #      host = "127.0.0.1";
-  #      port = 8080;
-  #      #model = "/mnt/mayall/models/qwen4/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf";
-  #
-  #      # Context
-  #      ctx-size = 65536;
-  #      parallel = 1;
-  #      flash-attn = "on";
-  #      cache-type-k = "q8_0";
-  #      cache-type-v = "q8_0";
-  #
-  #      # Placement
-  #      ngl = 99;
-  #      n-cpu-moe = 34;
-  #
-  #      # engram stays on disk
-  #      load-mode = "mmap";
-  #      lazy-mode = "on";
-  #      "ot" = "per_layer_token_embd=CPU";
-  #
-  #      # MTP
-  #      spec-type = "draft-mtp";
-  #      spec-draft-n-max = 2;
-  #
-  #      reasoning-budget = 8192;
-  #      reasoning-budget-message = "I have spent enough time on this. Give the answer now.";
-  #      "no-reasoning-preserve" = true;
-  #    };
-  #  };
-
   # Use native wayland for chromium apps (Electron etc)
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
@@ -242,6 +205,18 @@
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
+
+  # Local LLM server (Qwen4 35B MoE, vision via mmproj). Flags mirror
+  # /mnt/mayall/models/qwen4/start.sh on the data disk; once this service
+  # is verified working, retire start.sh (it lives outside the repo).
+  drlg.llama-cpp = {
+    enable = true;
+    autoStart = false;
+    # Trim compute buffers to leave a bit of VRAM headroom (cold boot / desktop).
+    ubatchSize = 1024;
+    model = "/mnt/mayall/models/qwen4/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf";
+    mmprojModel = "/mnt/mayall/models/qwen4/mmproj-BF16.gguf";
+  };
 
   networking.firewall = {
     enable = true;

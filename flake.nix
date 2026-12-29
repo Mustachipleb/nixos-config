@@ -163,6 +163,7 @@
             stylix.nixosModules.stylix
             self.nixosModules.stylix
             self.nixosModules.hardening
+            self.nixosModules.llama-cpp
             agenix.nixosModules.default
             ./machines/andromeda/configuration.nix
             ./sandboxes/opencode/host.nix
