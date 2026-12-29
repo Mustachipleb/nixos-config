@@ -19,6 +19,11 @@ in
       autoEnable = cfg.autoEnable;
       polarity = "dark";
       base16Scheme = ./base16-monokai.yaml;
+      # stylix auto-detects the DE and picks platform "gnome" here, but
+      # only "qtct" is supported by the stylix qt target, and stylix's
+      # resulting `qt.platformTheme = "gnome"` is deprecated in nixpkgs
+      # (use adwaita). Force the supported path (kvantum styling).
+      targets.qt.platform = lib.mkForce "qtct";
       fonts = {
         monospace = {
           package = pkgs.fira-code;

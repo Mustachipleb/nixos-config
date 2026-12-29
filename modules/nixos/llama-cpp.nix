@@ -270,6 +270,7 @@ in
     systemd.services.drlg-llama-cpp = {
       description = "llama.cpp OpenAI-compatible server";
       after = [ "network-online.target" ];
+      wants = lib.optionals cfg.autoStart [ "network-online.target" ];
       wantedBy = lib.optionals cfg.autoStart [ "multi-user.target" ];
       # Retry at most 10 times (10 * 15s ≈ 2.5 min, window 10 min) before
       # marking the unit failed.

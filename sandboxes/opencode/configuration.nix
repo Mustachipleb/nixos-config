@@ -14,7 +14,24 @@
     "flakes"
   ];
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
+
+  # This configuration is only ever built as a QEMU VM (virtualisation.vmVariant
+  # below), never as an installable system image. NixOS 26.11 changed two
+  # defaults that a VM-only config would otherwise trip:
+  #   - boot.loader.grub.enable now defaults to true (outside containers), and
+  #     grub asserts a bootable device list; the VM boots the kernel/initrd
+  #     directly (virtualisation.directBoot), so no bootloader is needed.
+  #   - the systemd initrd (boot.initrd.systemd.root = "fstab") asserts a root
+  #     in fileSystems; the VM variant supplies fileSystems."/" itself via the
+  #     qemu module (mkVMOverride, higher priority), so the placeholder below
+  #     only satisfies the base-config assertions and is overridden at VM
+  #     build time.
+  boot.loader.grub.enable = false;
+  fileSystems."/" = {
+    device = "/dev/vda";
+    fsType = "ext4";
+  };
 
   networking = {
     hostName = "opencode-sandbox";

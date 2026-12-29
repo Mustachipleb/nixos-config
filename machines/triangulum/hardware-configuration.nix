@@ -22,7 +22,6 @@
     "sdhci_pci"
   ];
   boot.initrd.kernelModules = [ ];
-  boot.initrd.systemd.enable = true;
 
   boot.swraid = {
     enable = true;

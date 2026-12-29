@@ -37,8 +37,10 @@ in
 
               package = lib.mkOption {
                 type = lib.types.package;
-                default = nixpkgs-unstable.jetbrains.${name};
-                defaultText = lib.literalExpression "nixpkgs-unstable.jetbrains.<name>";
+                # Top-level attr first: jetbrains.<name> is deprecated in
+                # nixpkgs-unstable (renamed to the top-level name).
+                default = nixpkgs-unstable.${name} or nixpkgs-unstable.jetbrains.${name};
+                defaultText = lib.literalExpression "nixpkgs-unstable.<name> (falling back to nixpkgs-unstable.jetbrains.<name>)";
                 description = "JetBrains IDE package to install.";
               };
 
