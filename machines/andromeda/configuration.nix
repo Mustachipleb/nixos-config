@@ -227,7 +227,7 @@
     models.qwen4 = {
       model = "/mnt/mayall/models/qwen4/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf";
       mmproj = "/mnt/mayall/models/qwen4/UD-Q3_K_XL/mmproj-BF16.gguf";
-      contextSize = 252144;
+      contextSize = 229376;
       parallel = 1;
       gpuLayers = 99;
       nCpuMoe = 40;
@@ -254,7 +254,7 @@
     models.qwen4q4 = {
       model = "/mnt/mayall/models/qwen4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf";
       mmproj = "/mnt/mayall/models/qwen4/UD-Q4_K_XL/mmproj-BF16.gguf";
-      contextSize = 252144;
+      contextSize = 212992;
       parallel = 1;
       gpuLayers = 99;
       nCpuMoe = 40;
@@ -283,7 +283,7 @@
       model = "/mnt/mayall/models/qwen4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf";
       mmproj = "/mnt/mayall/models/qwen4/UD-Q4_K_XL/mmproj-BF16.gguf";
       ple = "/mnt/mayall/models/qwen4/engram/Qwen4-35B-A3B-engram-Q8_0.gguf_file";
-      contextSize = 252144;
+      contextSize = 212992;
       parallel = 1;
       gpuLayers = 99;
       nCpuMoe = 40;
