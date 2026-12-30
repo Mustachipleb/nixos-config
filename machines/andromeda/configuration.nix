@@ -211,18 +211,40 @@
     settings.PermitRootLogin = "prohibit-password";
   };
 
-  # Local LLM server (Qwen4 35B MoE, vision via mmproj). Flags mirror
+  # Local LLM server, llama.cpp router mode: models load on demand by id
+  # and are switched from OpenCode's /models. The qwen4 entry mirrors
   # /mnt/mayall/models/qwen4/start.sh on the data disk; once this service
   # is verified working, retire start.sh (it lives outside the repo).
+  # modelsMax = 1 keeps a single model resident on the 10 GB GPU.
   drlg.llama-cpp = {
     enable = true;
     autoStart = false;
-    model = "/mnt/mayall/models/qwen4/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf";
-    mmprojModel = "/mnt/mayall/models/qwen4/UD-Q3_K_XL/mmproj-BF16.gguf";
-    parallel = 1;
-    ubatchSize = 2048;
-    reasoningBudgetMessage = "... thinking budget exceeded, let's answer now.";
-    chatTemplateFile = "/mnt/mayall/models/qwen4/chat_template.jinja";
+    modelsMax = 1;
+    models.qwen4 = {
+      model = "/mnt/mayall/models/qwen4/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf";
+      mmproj = "/mnt/mayall/models/qwen4/UD-Q3_K_XL/mmproj-BF16.gguf";
+      contextSize = 252144;
+      parallel = 1;
+      gpuLayers = 99;
+      nCpuMoe = 40;
+      flashAttention = "on";
+      cacheTypeK = "q8_0";
+      cacheTypeV = "q8_0";
+      ubatchSize = 2048;
+      temp = 1.0;
+      topP = 0.95;
+      topK = 20;
+      minP = 0.0;
+      specType = "draft-mtp";
+      specDraftNMax = 4;
+      specDraftPMin = 0.5;
+      loadMode = "mmap";
+      lazyMode = "on";
+      overrideTensor = "per_layer_token_embd=CPU";
+      reasoningBudget = 4096;
+      reasoningBudgetMessage = "... thinking budget exceeded, let's answer now.";
+      chatTemplateFile = "/mnt/mayall/models/qwen4/chat_template.jinja";
+    };
   };
 
   networking.firewall = {
