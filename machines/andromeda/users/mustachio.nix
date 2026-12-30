@@ -153,7 +153,8 @@ in
     shell = {
       enable = true;
       sessionPath = [ "${config.home.homeDirectory}/.npm-global/bin" ];
-      rebuildCommand = "nix run /home/mustachio/nixos-config#deploy-andromeda";
+      rebuildCommand = "nh os switch -a";
+      deployCommand = "colmena apply";
     };
 
     git = {

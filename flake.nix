@@ -108,54 +108,12 @@
       sandboxOpencode = mkHost {
         modules = [ ./sandboxes/opencode/configuration.nix ];
       };
-    in
-    {
-      nixosModules = import ./modules/nixos;
-      homeManagerModules = import ./modules/home-manager;
 
-      formatter.${system} = pkgs.nixfmt-tree;
-
-      packages.${system}.deploy-andromeda = pkgs.writeShellApplication {
-        name = "deploy-andromeda";
-        runtimeInputs = with pkgs; [
-          git
-          gnugrep
-          gawk
-        ];
-        text = ''
-          set -euo pipefail
-
-          echo "Deploying Andromeda configuration..."
-
-          cd /home/mustachio/nixos-config/
-
-          if ! git diff --quiet || ! git diff --cached --quiet; then
-            echo "Refusing deployment: git tree is dirty." >&2
-            exit 1
-          fi
-
-          nh os switch
-
-          gen="$(sudo nix-env -p /nix/var/nix/profiles/system --list-generations | tail -n1 | awk '{print $1}')"
-          tag="deploy/andromeda/gen-''${gen}"
-
-          if git rev-parse -q --verify "refs/tags/''${tag}" >/dev/null; then
-            echo "Tag already exists: ''${tag}" >&2
-            exit 1
-          fi
-
-          git tag -a "''${tag}" -m "andromeda generation ''${gen}"
-          git push origin "''${tag}"
-        '';
-      };
-
-      apps.${system}.deploy-andromeda = {
-        type = "app";
-        program = "${self.packages.${system}.deploy-andromeda}/bin/deploy-andromeda";
-      };
-
-      nixosConfigurations = {
-        andromeda = mkHost {
+      # Per-host module lists. Shared by `nixosConfigurations` (nixos-rebuild /
+      # nh) and the colmena hive below so the two deployment paths can never
+      # drift apart.
+      hosts = {
+        andromeda = {
           specialArgs = {
             sandboxOpencodeVm = sandboxOpencode.config.system.build.vm;
           };
@@ -168,7 +126,10 @@
             ./machines/andromeda/configuration.nix
             ./sandboxes/opencode/host.nix
             {
-              environment.systemPackages = [ agenix.packages.${system}.default ];
+              environment.systemPackages = [
+                agenix.packages.${system}.default
+                pkgs.colmena
+              ];
             }
             home-manager.nixosModules.home-manager
             (mkHomeManagerModule {
@@ -185,7 +146,7 @@
           ];
         };
 
-        circinus = mkHost {
+        circinus = {
           modules = [
             ./machines/circinus/configuration.nix
             self.nixosModules.powerManagement
@@ -202,7 +163,7 @@
           ];
         };
 
-        triangulum = mkHost {
+        triangulum = {
           modules = [
             agenix.nixosModules.default
             ./machines/triangulum/configuration.nix
@@ -214,7 +175,7 @@
           ];
         };
 
-        condor = mkHost {
+        condor = {
           specialArgs = {
             inherit agenix system;
           };
@@ -237,9 +198,54 @@
             })
           ];
         };
+      };
 
+      # Triangulum is intentionally excluded from Colmena until it is rebuilt
+      # and provisioned with root SSH access.
+      colmenaHosts = removeAttrs hosts [ "triangulum" ];
+
+      # SSH target for each deployable host. LAN addresses for now; MagicDNS
+      # (Phase 2) will make the hostnames resolve too.
+      hostTargets = {
+        andromeda = "localhost";
+        circinus = "192.168.1.12";
+        condor = "192.168.1.20";
+      };
+    in
+    {
+      nixosModules = import ./modules/nixos;
+      homeManagerModules = import ./modules/home-manager;
+
+      formatter.${system} = pkgs.nixfmt-tree;
+
+      nixosConfigurations = (nixpkgs.lib.mapAttrs (_name: host: mkHost host) hosts) // {
         opencode-sandbox = sandboxOpencode;
       };
+
+      # Colmena hive for `colmena build` / `colmena apply`, run from andromeda.
+      # Each node reuses the exact module list and specialArgs from `hosts`
+      # above, so the hive and nixosConfigurations can never drift. Deployment
+      # is over SSH as root.
+      colmenaHive = pkgs.colmena.makeHive (
+        {
+          meta = {
+            nixpkgs = import nixpkgs {
+              inherit system;
+              config.allowUnfree = true;
+            };
+            specialArgs = baseSpecialArgs;
+            nodeSpecialArgs = nixpkgs.lib.mapAttrs (_name: host: host.specialArgs or { }) colmenaHosts;
+          };
+
+          defaults = {
+            deployment.targetUser = "root";
+          };
+        }
+        // nixpkgs.lib.mapAttrs (name: host: {
+          imports = [ revisionModule ] ++ host.modules;
+          deployment.targetHost = hostTargets.${name};
+        }) colmenaHosts
+      );
 
       checks.${system} = {
         formatting =

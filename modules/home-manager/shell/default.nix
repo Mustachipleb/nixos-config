@@ -22,6 +22,12 @@ in
       description = "Command exposed as the rebuild shell alias.";
     };
 
+    deployCommand = lib.mkOption {
+      type = lib.types.str;
+      default = "colmena apply";
+      description = "Command exposed as the deploy shell alias.";
+    };
+
     ohMyPoshConfig = lib.mkOption {
       type = lib.types.path;
       default = ./monokai.omp.json;
@@ -48,6 +54,7 @@ in
 
       shellAliases = {
         rebuild = cfg.rebuildCommand;
+        deploy = cfg.deployCommand;
       };
 
       history.size = 10000;

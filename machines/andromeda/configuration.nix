@@ -77,6 +77,14 @@
 
   users.defaultUserShell = pkgs.zsh;
   programs.zsh.enable = true;
+
+  # Colmena (run from this host) deploys to the configured nodes, including
+  # andromeda itself, over SSH as root. Authorize the shared key for root so
+  # the self-deploy `ssh root@localhost` works.
+  users.users.root.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOw3bIQ+Ss8sjcYU5QyADiVs+ymCcRw0/4mi/Yk3LGxI mustachio@andromeda.dragonlegion.be"
+  ];
+
   users.users.mustachio = {
     isNormalUser = true;
     description = "Mustachio";

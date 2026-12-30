@@ -45,6 +45,24 @@ Apply a host:
 sudo nixos-rebuild switch --flake /home/mustachio/nixos-config#andromeda
 ```
 
+Deploy with Colmena:
+
+The flake exposes a `colmenaHive` whose nodes reuse the exact module lists from
+`nixosConfigurations`, so the two deployment paths can never drift. Deployment is
+over SSH as root; targets live in `hostTargets` in `flake.nix` (Andromeda,
+Circinus and Condor; Triangulum is currently excluded). Run these from the
+repository on andromeda (the deploy machine):
+
+```sh
+colmena build   # build every node's toplevel
+colmena apply   # build and activate on every node
+colmena apply --on andromeda,circinus   # limit to specific nodes
+```
+
+`colmena` from nixpkgs is installed on andromeda. Elsewhere, run it with
+`nix shell nixpkgs#colmena`. The `deploy` shell alias on andromeda is
+`colmena apply`.
+
 Format the repo:
 
 ```sh

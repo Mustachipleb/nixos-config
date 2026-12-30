@@ -30,10 +30,13 @@ Dry-run before switching:
 nh os switch --dry /home/mustachio/nixos-config#andromeda
 ```
 
-Actual deployment (requires git tree to be clean):
+Deploy all hosts with Colmena (run from andromeda, over SSH as root):
 ```bash
-nix run .#deploy-andromeda
+colmena build            # build every node's toplevel
+colmena apply            # build and activate on every node
 ```
+The `colmenaHive` flake output reuses the same host modules as `nixosConfigurations`;
+deployment targets are defined in `hostTargets` in `flake.nix`.
 
 ## High-Level Architecture
 
