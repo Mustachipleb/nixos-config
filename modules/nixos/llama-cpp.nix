@@ -50,6 +50,10 @@ let
     "--override-tensor"
     cfg.overrideTensor
   ]
+  ++ lib.optionals (cfg.parallel != null) [
+    "-np"
+    (toString cfg.parallel)
+  ]
   ++ lib.optionals (cfg.mmprojModel != null) [
     "--mmproj"
     (toString cfg.mmprojModel)
@@ -70,6 +74,10 @@ let
     cfg.reasoningBudgetMessage
   ]
   ++ lib.optionals cfg.noUi [ "--no-ui" ]
+  ++ lib.optionals (cfg.chatTemplateFile != null) [
+    "--chat-template-file"
+    (toString cfg.chatTemplateFile)
+  ]
   ++ cfg.extraFlags;
 in
 {
@@ -122,6 +130,16 @@ in
       type = types.ints.unsigned;
       default = 252144;
       description = "`--ctx-size` (-c): context window size in tokens.";
+    };
+
+    parallel = lib.mkOption {
+      type = types.nullOr types.ints.unsigned;
+      default = null;
+      description = ''
+        `-np` (--parallel): number of server slots. When null, llama-server
+        auto-chooses the slot count (currently 4 with a unified KV pool);
+        start.sh pins this to 1.
+      '';
     };
 
     gpuLayers = lib.mkOption {
@@ -246,6 +264,15 @@ in
       type = types.bool;
       default = true;
       description = "`--no-ui`: skip the built-in web UI.";
+    };
+
+    chatTemplateFile = lib.mkOption {
+      type = types.nullOr types.path;
+      default = null;
+      description = ''
+        `--chat-template-file`: path to a custom Jinja chat template file.
+        When null, the template embedded in the model's metadata is used.
+      '';
     };
 
     extraFlags = lib.mkOption {

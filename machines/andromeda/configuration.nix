@@ -217,10 +217,12 @@
   drlg.llama-cpp = {
     enable = true;
     autoStart = false;
-    # Trim compute buffers to leave a bit of VRAM headroom (cold boot / desktop).
-    ubatchSize = 1024;
     model = "/mnt/mayall/models/qwen4/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf";
-    mmprojModel = "/mnt/mayall/models/qwen4/mmproj-BF16.gguf";
+    mmprojModel = "/mnt/mayall/models/qwen4/UD-Q3_K_XL/mmproj-BF16.gguf";
+    parallel = 1;
+    ubatchSize = 2048;
+    reasoningBudgetMessage = "... thinking budget exceeded, let's answer now.";
+    chatTemplateFile = "/mnt/mayall/models/qwen4/chat_template.jinja";
   };
 
   networking.firewall = {
