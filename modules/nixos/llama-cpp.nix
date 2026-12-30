@@ -164,6 +164,16 @@ let
       '';
     };
 
+    sleepIdleSeconds = lib.mkOption {
+      type = types.nullOr types.ints.unsigned;
+      default = null;
+      description = ''
+        `sleep-idle-seconds`: idle time after which the model is put to
+        sleep (context torn down, VRAM freed) and reloaded on the next
+        request. Null leaves the model loaded indefinitely.
+      '';
+    };
+
     reasoningBudget = lib.mkOption {
       type = types.nullOr types.ints.unsigned;
       default = null;
@@ -258,6 +268,9 @@ let
       ]
       ++ lib.optionals (m.ple != null) [
         "ple = ${toString m.ple}"
+      ]
+      ++ lib.optionals (m.sleepIdleSeconds != null) [
+        "sleep-idle-seconds = ${toString m.sleepIdleSeconds}"
       ]
       ++ lib.optionals (m.reasoningBudget != null) [
         "reasoning-budget = ${toString m.reasoningBudget}"

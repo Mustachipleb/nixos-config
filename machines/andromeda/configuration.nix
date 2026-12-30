@@ -247,6 +247,7 @@
       overrideTensor = "per_layer_token_embd=CPU";
       reasoningBudget = 4096;
       reasoningBudgetMessage = "... thinking budget exceeded, let's answer now.";
+      sleepIdleSeconds = 600;
       chatTemplateFile = "/mnt/mayall/models/qwen4/chat_template.jinja";
     };
     # Q4 experiment: same recipe as qwen4, 4-bit weights (shard 1 is 25.1 GB
@@ -274,6 +275,7 @@
       overrideTensor = "per_layer_token_embd=CPU";
       reasoningBudget = 4096;
       reasoningBudgetMessage = "... thinking budget exceeded, let's answer now.";
+      sleepIdleSeconds = 600;
       chatTemplateFile = "/mnt/mayall/models/qwen4/chat_template.jinja";
     };
     # Q4 + Q8_0 engram table (RMSE 0.0053 vs 0.0758 for the bundled IQ4_NL):
@@ -303,6 +305,7 @@
       overrideTensor = "per_layer_token_embd=CPU";
       reasoningBudget = 4096;
       reasoningBudgetMessage = "... thinking budget exceeded, let's answer now.";
+      sleepIdleSeconds = 600;
       chatTemplateFile = "/mnt/mayall/models/qwen4/chat_template.jinja";
     };
   };
