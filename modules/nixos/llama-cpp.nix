@@ -154,6 +154,16 @@ let
       description = "`override-tensor` (-ot): tensor placement override.";
     };
 
+    ple = lib.mkOption {
+      type = types.nullOr types.path;
+      default = null;
+      description = ''
+        `--ple` (alias of `--shard`): load a tensor shard (e.g. a Qwen4
+        engram n-gram table at a different precision) from this path instead
+        of the model's own split files.
+      '';
+    };
+
     reasoningBudget = lib.mkOption {
       type = types.nullOr types.ints.unsigned;
       default = null;
@@ -245,6 +255,9 @@ let
       ]
       ++ lib.optionals (m.overrideTensor != null) [
         "override-tensor = ${m.overrideTensor}"
+      ]
+      ++ lib.optionals (m.ple != null) [
+        "ple = ${toString m.ple}"
       ]
       ++ lib.optionals (m.reasoningBudget != null) [
         "reasoning-budget = ${toString m.reasoningBudget}"
