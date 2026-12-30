@@ -230,26 +230,109 @@ in
     };
   };
 
-  # Probably needs a stateVersion update to use
-  #  programs.opencode = {
-  #    enable = true;
-  #    package = nixpkgs-master.opencode;
-  #    settings = {
-  #      autoupdate = false;
-  #      model = "llamacpp/qwen4";
-  #      provider.llamacpp = {
-  #        npm = "@ai-sdk/openai-compatible";
-  #        name = "llama.cpp (local)";
-  #        options.baseURL = "http://127.0.0.1:8080/v1";
-  #        models.qwen4 = {
-  #          name = "Qwen4 35B-A3B";
-  #          tool_call = true;
-  #          reasoning = true;
-  #          limit = { context = 65536; output = 8192; };
-  #        };
-  #      };
-  #    };
-  #  };
+  # OpenCode V2 config. The local llama.cpp router (drlg.llama-cpp) serves
+  # three Qwen4 quantizations; each model's limit mirrors its preset
+  # ctx-size in machines/andromeda/configuration.nix (OpenCode cannot
+  # discover limits from llama.cpp's /v1/models). cli.json and the
+  # GitKraken-managed plugins/gk-hooks.js are intentionally left unmanaged.
+  programs.opencode = {
+    enable = true;
+    package = nixpkgs-master.opencode;
+    validateFiles.config = true;
+    context = ./opencode/AGENTS.md;
+
+    settings = {
+      autoupdate = false;
+      model = "llamacpp/qwen4";
+
+      tool_output = {
+        max_lines = 1000;
+        max_bytes = 24576;
+      };
+
+      providers.llamacpp = {
+        name = "llama.cpp (local)";
+        package = "@opencode/ai/providers/openai-compatible";
+        settings.baseURL = "http://127.0.0.1:8080/v1";
+
+        models = {
+          qwen4 = {
+            modelID = "qwen4";
+            name = "Qwen4 35B-A3B (Q3_K_XL)";
+            capabilities = {
+              tools = true;
+              reasoning.supported = true;
+              input = [
+                "text"
+                "image"
+              ];
+              output = [ "text" ];
+            };
+            limit = {
+              context = 229376;
+              input = 212992;
+              output = 16384;
+            };
+          };
+
+          qwen4q4 = {
+            modelID = "qwen4q4";
+            name = "Qwen4 35B-A3B (Q4_K_XL)";
+            capabilities = {
+              tools = true;
+              reasoning.supported = true;
+              input = [
+                "text"
+                "image"
+              ];
+              output = [ "text" ];
+            };
+            limit = {
+              context = 212992;
+              input = 196608;
+              output = 16384;
+            };
+          };
+
+          qwen4q4q8 = {
+            modelID = "qwen4q4q8";
+            name = "Qwen4 35B-A3B (Q4 + Q8 engram)";
+            capabilities = {
+              tools = true;
+              reasoning.supported = true;
+              input = [
+                "text"
+                "image"
+              ];
+              output = [ "text" ];
+            };
+            limit = {
+              context = 212992;
+              input = 196608;
+              output = 16384;
+            };
+          };
+        };
+      };
+
+      compaction = {
+        auto = true;
+        background = false;
+        keep.tokens = 23000;
+        buffer = "10%";
+      };
+
+      mcp.servers = {
+        kagi = {
+          type = "remote";
+          url = "https://mcp.kagi.com/mcp";
+          oauth.client_id = "393794653092071821";
+        };
+      };
+
+      agents.title.model = "llamacpp/qwen4";
+    };
+  };
 
   # This value determines the home Manager release that your
   # configuration is compatible with. This helps avoid breakage
