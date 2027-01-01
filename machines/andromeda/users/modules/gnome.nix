@@ -105,6 +105,7 @@
         ];
         favorite-apps = [
           "librewolf.desktop"
+          "opencode.desktop"
           "proton-mail.desktop"
           "steam.desktop"
           "spotify.desktop"
@@ -115,7 +116,6 @@
           "org.gnome.Console.desktop"
           "org.gnome.Nautilus.desktop"
           "org.gnome.Settings.desktop"
-          "nixos-manual.desktop"
         ];
         remember-mount-password = true;
       };
