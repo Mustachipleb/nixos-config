@@ -6,8 +6,10 @@ set of shared modules so host-specific configuration stays local while reusable 
 ## Overview
 
 - The root flake is [flake.nix](/home/mustachio/nixos-config/flake.nix).
-- It currently defines three hosts: `andromeda`, `circinus`, and `triangulum`.
-- Home Manager is wired in through the NixOS configurations rather than being managed as a separate flake.
+- It defines the NixOS hosts `andromeda`, `circinus`, `triangulum`, and `condor`, plus the nix-darwin host
+  `tadpole` (`aarch64-darwin`).
+- Home Manager is wired in through the NixOS and nix-darwin configurations rather than being managed as a
+  separate flake.
 - Shared Home Manager modules are exported through `self.homeManagerModules`.
 - `common/` still exists, but it is transitional. New shared code should go in `modules/`.
 
@@ -15,7 +17,7 @@ set of shared modules so host-specific configuration stays local while reusable 
 
 - [flake.nix](/home/mustachio/nixos-config/flake.nix): Root flake, inputs, exported modules, host definitions, checks,
   and helper packages/apps.
-- `machines/<host>/`: Host-specific NixOS configuration.
+- `machines/<host>/`: Host-specific NixOS or nix-darwin configuration.
 - `machines/<host>/users/`: Host-specific Home Manager user definitions and host-local user modules.
 - `modules/home-manager/`: Reusable Home Manager modules exported by the flake.
 - `modules/nixos/`: Reusable NixOS modules exported by the flake.
@@ -43,6 +45,19 @@ Apply a host:
 
 ```sh
 sudo nixos-rebuild switch --flake /home/mustachio/nixos-config#andromeda
+```
+
+Build or apply the macOS host (`tadpole`):
+
+```sh
+nix build .#darwinConfigurations.tadpole.system
+sudo darwin-rebuild switch --flake ~/repos/personal/nixos-config#tadpole
+```
+
+On a fresh Mac, install Nix (or Lix) first, then bootstrap nix-darwin with:
+
+```sh
+sudo nix run nix-darwin/nix-darwin-26.11#darwin-rebuild -- switch --flake ~/repos/personal/nixos-config#tadpole
 ```
 
 Deploy with Colmena:
@@ -108,5 +123,6 @@ When adding a reusable NixOS module:
 ## Notes
 
 - `andromeda` currently has the most developed configuration and is the main reference host.
+- `tadpole` is the macOS host, managed with nix-darwin and Home Manager.
 - `circinus` and `triangulum` are in the middle of being rebuilt into the new structure.
 - `triangulum/README.md` and parts of `common/` describe the ohlder layout and are no longer the source of truth.

@@ -9,6 +9,10 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-jetbrains-plugins = {
       url = "github:nix-community/nix-jetbrains-plugins";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -34,6 +38,7 @@
       nixpkgs-unstable,
       nixpkgs-master,
       home-manager,
+      nix-darwin,
       nix-jetbrains-plugins,
       agenix,
       spicetify-nix,
@@ -42,15 +47,8 @@
     }:
     let
       system = "x86_64-linux";
+      darwinSystem = "aarch64-darwin";
       pkgs = nixpkgs.legacyPackages.${system};
-      unstablePkgs = import nixpkgs-unstable {
-        inherit system;
-        config.allowUnfree = true;
-      };
-      masterPkgs = import nixpkgs-master {
-        inherit system;
-        config.allowUnfree = true;
-      };
       revision =
         if self ? shortRev then
           self.shortRev
@@ -61,20 +59,39 @@
         else
           "unknown";
 
-      baseSpecialArgs = {
-        inherit
-          agenix
-          nix-jetbrains-plugins
-          spicetify-nix
-          system
-          ;
-        nixpkgs-unstable = unstablePkgs;
-        nixpkgs-master = masterPkgs;
-      };
+      mkSpecialArgs =
+        targetSystem:
+        let
+          unstablePkgs = import nixpkgs-unstable {
+            system = targetSystem;
+            config.allowUnfree = true;
+          };
+          masterPkgs = import nixpkgs-master {
+            system = targetSystem;
+            config.allowUnfree = true;
+          };
+        in
+        {
+          inherit
+            agenix
+            nix-jetbrains-plugins
+            spicetify-nix
+            ;
+          system = targetSystem;
+          nixpkgs-unstable = unstablePkgs;
+          nixpkgs-master = masterPkgs;
+        };
+
+      baseSpecialArgs = mkSpecialArgs system;
+      darwinSpecialArgs = mkSpecialArgs darwinSystem;
 
       revisionModule = {
         system.configurationRevision = revision;
         system.nixos.label = revision;
+      };
+
+      darwinRevisionModule = {
+        system.configurationRevision = revision;
       };
 
       mkHomeManagerModule =
@@ -82,13 +99,14 @@
           users,
           sharedModules ? [ ],
           backupFileExtension ? null,
+          specialArgs ? baseSpecialArgs,
         }:
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.sharedModules = sharedModules;
           home-manager.users = users;
-          home-manager.extraSpecialArgs = baseSpecialArgs;
+          home-manager.extraSpecialArgs = specialArgs;
           home-manager.backupFileExtension = nixpkgs.lib.mkIf (
             backupFileExtension != null
           ) backupFileExtension;
@@ -103,6 +121,16 @@
           inherit system;
           specialArgs = baseSpecialArgs // specialArgs;
           modules = [ revisionModule ] ++ modules;
+        };
+
+      mkDarwinHost =
+        {
+          modules,
+          specialArgs ? { },
+        }:
+        nix-darwin.lib.darwinSystem {
+          specialArgs = darwinSpecialArgs // specialArgs;
+          modules = [ darwinRevisionModule ] ++ modules;
         };
 
       sandboxOpencode = mkHost {
@@ -200,6 +228,27 @@
         };
       };
 
+      darwinConfigurations = {
+        tadpole = mkDarwinHost {
+          modules = [
+            ./machines/tadpole/configuration.nix
+            home-manager.darwinModules.home-manager
+            (mkHomeManagerModule {
+              users = {
+                codifly = import ./machines/tadpole/users/codifly.nix;
+                mustachio = import ./machines/tadpole/users/mustachio.nix;
+              };
+              sharedModules = [
+                self.homeManagerModules.shell
+                self.homeManagerModules.git
+              ];
+              backupFileExtension = "hm-backup";
+              specialArgs = darwinSpecialArgs;
+            })
+          ];
+        };
+      };
+
       # Triangulum is intentionally excluded from Colmena until it is rebuilt
       # and provisioned with root SSH access.
       colmenaHosts = removeAttrs hosts [ "triangulum" ];
@@ -217,6 +266,9 @@
       homeManagerModules = import ./modules/home-manager;
 
       formatter.${system} = pkgs.nixfmt-tree;
+      formatter.${darwinSystem} = nixpkgs.legacyPackages.${darwinSystem}.nixfmt-tree;
+
+      inherit darwinConfigurations;
 
       nixosConfigurations = (nixpkgs.lib.mapAttrs (_name: host: mkHost host) hosts) // {
         opencode-sandbox = sandboxOpencode;
