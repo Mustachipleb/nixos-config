@@ -10,14 +10,26 @@ in
   options.drlg.git = {
     enable = lib.mkEnableOption "shared git configuration";
     enableGithub = lib.mkEnableOption "enable github integration";
+
+    userName = lib.mkOption {
+      type = lib.types.str;
+      default = "Nicolas Van Damme";
+      description = "Git user name.";
+    };
+
+    userEmail = lib.mkOption {
+      type = lib.types.str;
+      default = "mustachio@dragonlegion.be";
+      description = "Git user email.";
+    };
   };
 
   config = lib.mkIf cfg.enable {
     programs.git = {
       enable = true;
       settings = {
-        user.name = "Nicolas Van Damme";
-        user.email = "mustachio@dragonlegion.be";
+        user.name = cfg.userName;
+        user.email = cfg.userEmail;
       };
     };
 
