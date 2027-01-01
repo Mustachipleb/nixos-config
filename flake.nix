@@ -192,18 +192,6 @@
           ];
         };
 
-        triangulum = {
-          modules = [
-            agenix.nixosModules.default
-            ./machines/triangulum/configuration.nix
-            {
-              environment.systemPackages = [ agenix.packages.${system}.default ];
-            }
-            home-manager.nixosModules.home-manager
-            (mkHomeManagerModule { users = { }; })
-          ];
-        };
-
         condor = {
           specialArgs = {
             inherit agenix system;
@@ -251,9 +239,7 @@
         };
       };
 
-      # Triangulum is intentionally excluded from Colmena until it is rebuilt
-      # and provisioned with root SSH access.
-      colmenaHosts = removeAttrs hosts [ "triangulum" ];
+      colmenaHosts = removeAttrs hosts [ ];
 
       # SSH target for each deployable host. LAN addresses for now; MagicDNS
       # (Phase 2) will make the hostnames resolve too.
