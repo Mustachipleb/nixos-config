@@ -13,5 +13,9 @@
     enable = true;
   };
 
+  drlg.librewolf = {
+    enable = true;
+  };
+
   home.stateVersion = "26.11";
 }

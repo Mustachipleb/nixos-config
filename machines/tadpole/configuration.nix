@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   nixpkgs.hostPlatform = "aarch64-darwin";
@@ -13,6 +13,16 @@
   networking.localHostName = "tadpole";
 
   programs.zsh.enable = true;
+
+  # Apps from nixpkgs are linked into /Applications/Nix Apps.
+  environment.systemPackages = [ pkgs.iterm2 ];
+
+  # System-wide fonts (available to both users), installed to
+  # /Library/Fonts/Nix Fonts.
+  fonts.packages = [
+    pkgs.fira-code
+    pkgs.meslo-lgs-nf
+  ];
 
   # Primary profile is codifly for now; switch to mustachio when codifly is
   # no longer the active development profile.

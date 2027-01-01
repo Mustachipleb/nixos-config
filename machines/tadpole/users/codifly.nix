@@ -14,5 +14,9 @@
     userEmail = "nicolas.van.damme@codifly.be";
   };
 
+  drlg.librewolf = {
+    enable = true;
+  };
+
   home.stateVersion = "26.11";
 }

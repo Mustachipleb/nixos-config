@@ -96,7 +96,7 @@ in
 {
   imports = [
     ./modules/gnome.nix
-    ./modules/browser/librewolf.nix
+    ./modules/browser/secrets
     spicetify-nix.homeManagerModules.spicetify
   ];
 
@@ -104,6 +104,8 @@ in
   home.homeDirectory = "/home/mustachio";
 
   xdg.mimeApps.enable = true;
+
+  stylix.targets.firefox.profileNames = [ "default" ];
 
   home.packages = miscPackages;
 
@@ -160,6 +162,10 @@ in
     git = {
       enable = true;
       enableGithub = true;
+    };
+
+    librewolf = {
+      enable = true;
     };
 
     jetbrains = {

@@ -167,6 +167,7 @@
                 self.homeManagerModules.shell
                 self.homeManagerModules.git
                 self.homeManagerModules.jetbrains
+                self.homeManagerModules.librewolf
                 self.homeManagerModules.stylix
               ];
               backupFileExtension = "hm-backup";
@@ -241,6 +242,7 @@
               sharedModules = [
                 self.homeManagerModules.shell
                 self.homeManagerModules.git
+                self.homeManagerModules.librewolf
               ];
               backupFileExtension = "hm-backup";
               specialArgs = darwinSpecialArgs;
