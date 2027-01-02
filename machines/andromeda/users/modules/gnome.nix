@@ -105,7 +105,7 @@
         ];
         favorite-apps = [
           "librewolf.desktop"
-          "opencode.desktop"
+          "ai.opencode.desktop.desktop"
           "proton-mail.desktop"
           "steam.desktop"
           "spotify.desktop"
