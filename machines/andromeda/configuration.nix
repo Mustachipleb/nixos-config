@@ -144,7 +144,43 @@
     KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="093a", MODE="0660", GROUP="users", TAG+="uaccess"
   '';
 
-  services.opensnitch.enable = true;
+  services.opensnitch = {
+    enable = true;
+    rules."allow-lan-ssh" = {
+      name = "allow-lan-ssh";
+      description = "Allow ssh binaries (including sshfs' own openssh) to reach the LAN on port 22.";
+      enabled = true;
+      action = "allow";
+      duration = "always";
+      precedence = true;
+      nolog = true;
+      operator = {
+        type = "list";
+        operand = "list";
+        sensitive = false;
+        list = [
+          {
+            type = "regexp";
+            operand = "process.path";
+            data = "^/nix/store/[a-z0-9]+-openssh-[^/]+/bin/ssh$";
+            sensitive = true;
+          }
+          {
+            type = "network";
+            operand = "dest.network";
+            data = "192.168.1.0/24";
+            sensitive = false;
+          }
+          {
+            type = "simple";
+            operand = "dest.port";
+            data = "22";
+            sensitive = false;
+          }
+        ];
+      };
+    };
+  };
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
