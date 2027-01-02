@@ -316,6 +316,50 @@
         # when the split-DNS zone for tailnet-only services is set up.
         override_local_dns = false;
       };
+      # Tag-based least-privilege ACL policy (switches Headscale from
+      # default-allow-all to default-deny). Assign tags to existing nodes
+      # after deploying with `headscale nodes tag`.
+      policy = {
+        mode = "file";
+        path = pkgs.writeText "headscale-policy.hujson" ''
+          {
+            "tagOwners": {
+              "tag:admin":  ["mustachio@"],
+              "tag:client": ["mustachio@"],
+              "tag:server": ["mustachio@"],
+            },
+
+            "acls": [
+              // Admin devices (andromeda, tadpole) -> SSH and web/admin ports on servers
+              {
+                "action": "accept",
+                "src": ["tag:admin"],
+                "dst": [
+                  "tag:server:22,80,443,8123",
+                ],
+              },
+
+              // Admin devices -> each other (e.g. tadpole reaching llama-cpp on andromeda)
+              {
+                "action": "accept",
+                "src": ["tag:admin"],
+                "dst": [
+                  "tag:admin:8080",
+                ],
+              },
+
+              // Phones / lower-trust clients -> HTTPS services on servers only (no SSH)
+              {
+                "action": "accept",
+                "src": ["tag:client"],
+                "dst": [
+                  "tag:server:443",
+                ],
+              },
+            ],
+          }
+        '';
+      };
     };
   };
 
