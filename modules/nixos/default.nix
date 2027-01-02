@@ -5,4 +5,5 @@
   nfs = import ./nfs.nix;
   hardening = import ./hardening.nix;
   llama-cpp = import ./llama-cpp.nix;
+  tailscale = import ./tailscale.nix;
 }

@@ -6,5 +6,11 @@ let
   systems = [ system ];
 in
 {
-  # General secrets
+  # Tailscale auth key — PLACEHOLDER content. Re-encrypt with the real key
+  # from the Tailscale admin console:
+  #   agenix -e machines/andromeda/secrets/tailscale-authkey.age
+  "tailscale-authkey.age".publicKeys = [
+    mustachio
+    system
+  ];
 }

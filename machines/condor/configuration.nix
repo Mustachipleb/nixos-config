@@ -90,6 +90,12 @@
       file = ./secrets/mysql.age;
       path = "${config.users.users.mustachio.home}/.mysql.cnf";
     };
+    # Join the tailnet. The auth key is an agenix secret; the checked-in .age
+    # file is a placeholder until it is re-encrypted with a real key
+    # (see machines/condor/secrets/secrets.nix).
+    tailscale-authkey = {
+      file = ./secrets/tailscale-authkey.age;
+    };
   };
 
   systemd.services.docker-backup = {
@@ -286,6 +292,11 @@
   drlg.hardening = {
     enable = true;
     fwupdAutoUpdate = true;
+  };
+
+  drlg.tailscale = {
+    enable = true;
+    authKeyFile = config.age.secrets.tailscale-authkey.path;
   };
 
   # Open ports in the firewall.

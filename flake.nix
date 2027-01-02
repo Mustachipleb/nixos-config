@@ -150,6 +150,7 @@
             self.nixosModules.stylix
             self.nixosModules.hardening
             self.nixosModules.llama-cpp
+            self.nixosModules.tailscale
             agenix.nixosModules.default
             ./machines/andromeda/configuration.nix
             ./sandboxes/opencode/host.nix
@@ -177,9 +178,11 @@
 
         circinus = {
           modules = [
+            agenix.nixosModules.default
             ./machines/circinus/configuration.nix
             self.nixosModules.powerManagement
             self.nixosModules.hardening
+            self.nixosModules.tailscale
             home-manager.nixosModules.home-manager
             (mkHomeManagerModule {
               users.mustachio = import ./machines/circinus/users/mustachio.nix;
@@ -202,6 +205,7 @@
             self.nixosModules.hardening
             self.nixosModules.sshfs
             self.nixosModules.nfs
+            self.nixosModules.tailscale
             agenix.nixosModules.default
             home-manager.nixosModules.home-manager
             (mkHomeManagerModule {

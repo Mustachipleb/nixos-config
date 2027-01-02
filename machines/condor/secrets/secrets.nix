@@ -11,4 +11,12 @@ in
     mustachio
     system
   ];
+
+  # Tailscale auth key — PLACEHOLDER content. Re-encrypt with the real key
+  # from the Tailscale admin console:
+  #   agenix -e machines/condor/secrets/tailscale-authkey.age
+  "tailscale-authkey.age".publicKeys = [
+    mustachio
+    system
+  ];
 }

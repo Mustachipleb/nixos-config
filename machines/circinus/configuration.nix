@@ -45,6 +45,18 @@
   # Set your time zone.
   time.timeZone = "Europe/Brussels";
 
+  # Join the tailnet. The auth key is an agenix secret; the checked-in .age
+  # file is a placeholder until it is re-encrypted with a real key
+  # (see machines/circinus/secrets/secrets.nix).
+  age.secrets.tailscale-authkey = {
+    file = ./secrets/tailscale-authkey.age;
+  };
+
+  drlg.tailscale = {
+    enable = true;
+    authKeyFile = config.age.secrets.tailscale-authkey.path;
+  };
+
   networking.firewall = {
     enable = true;
     allowedTCPPorts = [
