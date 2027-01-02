@@ -22,6 +22,7 @@ set of shared modules so host-specific configuration stays local while reusable 
 - `modules/home-manager/`: Reusable Home Manager modules exported by the flake.
 - `modules/nixos/`: Reusable NixOS modules exported by the flake.
 - `common/`: Older shared modules and fragments. Prefer `modules/` for new work.
+- [docs/headscale.md](/home/mustachio/nixos-config/docs/headscale.md): Self-hosted tailnet (Headscale) architecture, setup, and operations.
 - [TODOs.md](/home/mustachio/nixos-config/TODOs.md): Active follow-up work and refactor notes.
 
 ## Working with the Repo
