@@ -16,6 +16,7 @@
     ./hardware-configuration.nix
     ./modules/graphics.nix
     ./modules/gnome.nix
+    ./modules/headless.nix
     ./modules/llama-cpp.nix
     ./modules/mounts.nix
     ./modules/opensnitch.nix
