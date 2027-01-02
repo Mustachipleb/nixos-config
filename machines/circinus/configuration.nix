@@ -38,6 +38,9 @@
   services.fstrim.enable = true;
 
   networking.hostName = "circinus"; # Define your hostname.
+  # Resolve headscale via the LAN so tailscaled doesn't depend on AdGuard's
+  # split-DNS rewrite or on router NAT hairpinning.
+  networking.extraHosts = "192.168.1.20 headscale.dragonlegion.be";
   # Pick only one of the below networking options.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
   networking.networkmanager.enable = true; # Easiest to use and most distros use this by default.

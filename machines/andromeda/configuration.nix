@@ -35,6 +35,9 @@
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   networking.hostName = "andromeda"; # Define your hostname.
+  # Resolve headscale via the LAN so tailscaled doesn't depend on AdGuard's
+  # split-DNS rewrite or on router NAT hairpinning.
+  networking.extraHosts = "192.168.1.20 headscale.dragonlegion.be";
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # FIXME: Need to be disabled so long as mount folders are under home. Otherwise it will index the NAS and that's not nice.

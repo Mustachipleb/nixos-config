@@ -59,6 +59,9 @@
   };
 
   networking.hostName = "condor"; # Define your hostname.
+  # Resolve headscale via the LAN so tailscaled doesn't depend on AdGuard's
+  # split-DNS rewrite or on router NAT hairpinning.
+  networking.extraHosts = "192.168.1.20 headscale.dragonlegion.be";
 
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
