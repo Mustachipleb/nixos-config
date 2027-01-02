@@ -356,6 +356,15 @@
                   "tag:server:443",
                 ],
               },
+
+              // Phones / lower-trust clients -> llama-cpp API/web UI on andromeda
+              {
+                "action": "accept",
+                "src": ["tag:client"],
+                "dst": [
+                  "tag:admin:8080",
+                ],
+              },
             ],
           }
         '';

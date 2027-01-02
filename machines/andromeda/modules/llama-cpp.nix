@@ -14,6 +14,10 @@
   drlg.llama-cpp = {
     enable = true;
     autoStart = true;
+    # Bind all interfaces so both local callers (127.0.0.1:8080) and tailnet
+    # clients (100.64.0.1:8080) work. LAN stays blocked by the firewall
+    # (allowedTCPPorts = [ ]); tailnet access is gated by Headscale ACLs.
+    host = "0.0.0.0";
     modelsMax = 1;
     models.qwen4 = {
       model = "/mnt/mayall/models/qwen4/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf";
