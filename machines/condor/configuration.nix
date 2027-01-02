@@ -296,13 +296,14 @@
 
   # Headscale: self-hosted Tailscale coordination server. Listens on plain
   # HTTP; TLS is terminated by the traefik stack (headscale.dragonlegion.be,
-  # Cloudflare DNS-01). Port 8080 is opened so the traefik container can
+  # Cloudflare DNS-01). Port 8081 is opened so the traefik container can
   # reach it via host.docker.internal — it is not forwarded on the router,
-  # so it stays unreachable from outside the LAN.
+  # so it stays unreachable from outside the LAN. (8080 is traefik's own
+  # published port, hence the offset.)
   services.headscale = {
     enable = true;
     address = "0.0.0.0";
-    port = 8080;
+    port = 8081;
     settings = {
       server_url = "https://headscale.dragonlegion.be";
       dns = {
@@ -327,8 +328,8 @@
     allowedTCPPorts = [
       80
       443
+      8081 # headscale (traefik reaches it via host.docker.internal)
       8123 # Home assistant
-      8080 # headscale (traefik reaches it via host.docker.internal)
     ];
   };
 
