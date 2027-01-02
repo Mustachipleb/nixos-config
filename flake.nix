@@ -309,7 +309,6 @@
             '';
         andromeda-build = self.nixosConfigurations.andromeda.config.system.build.toplevel;
         circinus-build = self.nixosConfigurations.circinus.config.system.build.toplevel;
-        triangulum-build = self.nixosConfigurations.triangulum.config.system.build.toplevel;
         condor-build = self.nixosConfigurations.condor.config.system.build.toplevel;
       };
     };
